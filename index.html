@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nana Khadija Umar — Health Informatics Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:     #0f1117;
+    --paper:   #f7f6f2;
+    --teal:    #0d7a6e;
+    --teal-lt: #e0f2ef;
+    --muted:   #6b7280;
+    --rule:    #d1cfc8;
+    --white:   #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 5vw;
+    height: 56px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: .06em;
+    text-transform: uppercase; text-decoration: none;
+    color: var(--muted); transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 56px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6vh 5vw 6vh 5vw;
+    border-right: 1px solid var(--rule);
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; color: var(--teal);
+    letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: 1.4rem;
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    line-height: 1.12;
+    color: var(--ink);
+    margin-bottom: 1.6rem;
+  }
+  .hero-title em { color: var(--teal); font-style: italic; }
+  .hero-bio {
+    font-size: 0.95rem; color: var(--muted);
+    max-width: 480px; margin-bottom: 2.4rem; line-height: 1.75;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: .6rem;
+    background: var(--teal); color: var(--white);
+    font-size: 0.82rem; font-weight: 600; letter-spacing: .05em;
+    text-transform: uppercase; text-decoration: none;
+    padding: .75rem 1.6rem; border-radius: 2px;
+    transition: background .2s;
+    width: fit-content;
+  }
+  .hero-cta:hover { background: #095f55; }
+
+  .hero-right {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6vh 5vw;
+    background: var(--white);
+  }
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--rule); border: 1px solid var(--rule);
+    margin-bottom: 2rem;
+  }
+  .stat-cell {
+    background: var(--white); padding: 1.6rem 1.4rem;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem; color: var(--teal); line-height: 1;
+    margin-bottom: .3rem;
+  }
+  .stat-label {
+    font-size: 0.75rem; color: var(--muted);
+    font-weight: 500; text-transform: uppercase; letter-spacing: .05em;
+  }
+  .cert-strip {
+    display: flex; flex-direction: column; gap: .6rem;
+  }
+  .cert-item {
+    display: flex; align-items: center; gap: .75rem;
+    font-size: 0.82rem; color: var(--muted);
+  }
+  .cert-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--teal); flex-shrink: 0;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 5vw; border-top: 1px solid var(--rule); }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--teal);
+    text-transform: uppercase; letter-spacing: .12em;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    margin-bottom: 1rem; line-height: 1.2;
+  }
+  .section-sub {
+    color: var(--muted); max-width: 560px;
+    font-size: 0.95rem; margin-bottom: 3rem; line-height: 1.7;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--white); border: 1px solid var(--rule);
+    padding: 1.8rem; border-radius: 2px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .skill-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 4px 20px rgba(13,122,110,.08);
+  }
+  .skill-icon {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--teal);
+    background: var(--teal-lt); padding: .3rem .6rem;
+    border-radius: 2px; display: inline-block;
+    margin-bottom: 1rem; letter-spacing: .06em;
+  }
+  .skill-card h3 {
+    font-size: 0.95rem; font-weight: 600; margin-bottom: .6rem;
+  }
+  .skill-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── PROJECT ── */
+  .project-block {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 4rem;
+    align-items: start;
+  }
+  .project-meta { position: sticky; top: 80px; }
+  .project-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; color: var(--muted); margin-bottom: .5rem;
+  }
+  .project-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; margin-bottom: 1rem; line-height: 1.25;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.5rem; }
+  .tag {
+    font-size: 0.72rem; font-weight: 500;
+    background: var(--teal-lt); color: var(--teal);
+    padding: .25rem .6rem; border-radius: 2px;
+    letter-spacing: .04em;
+  }
+  .project-body p { font-size: 0.93rem; color: var(--muted); margin-bottom: 1.2rem; line-height: 1.75; }
+  .project-body h4 { font-size: 0.85rem; font-weight: 600; margin: 1.6rem 0 .6rem; }
+  .deliverable-list { list-style: none; }
+  .deliverable-list li {
+    font-size: 0.88rem; color: var(--muted);
+    padding: .6rem 0; border-bottom: 1px solid var(--rule);
+    display: flex; align-items: flex-start; gap: .6rem;
+  }
+  .deliverable-list li::before {
+    content: '→'; color: var(--teal); font-size: .85rem;
+    flex-shrink: 0; margin-top: .05rem;
+  }
+
+  /* ── CERTS ── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+  }
+  .cert-card {
+    background: var(--white); border: 1px solid var(--rule);
+    padding: 1.6rem; border-radius: 2px;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .cert-icon-box {
+    width: 40px; height: 40px; border-radius: 2px;
+    background: var(--teal-lt); display: flex;
+    align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cert-icon-box svg { width: 20px; height: 20px; }
+  .cert-card h3 { font-size: 0.88rem; font-weight: 600; margin-bottom: .25rem; }
+  .cert-card p { font-size: 0.78rem; color: var(--muted); }
+  .cert-card .cert-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; color: var(--teal);
+    margin-top: .4rem; display: block;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center;
+  }
+  .contact-left .section-sub { margin-bottom: 0; }
+  .contact-right {
+    background: var(--white); border: 1px solid var(--rule);
+    padding: 2.4rem; border-radius: 2px;
+  }
+  .contact-line {
+    display: flex; justify-content: space-between;
+    align-items: center; padding: .9rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.88rem;
+  }
+  .contact-line:last-child { border-bottom: none; }
+  .contact-key { color: var(--muted); font-size: 0.78rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+  .contact-val { color: var(--ink); font-weight: 500; }
+  .contact-val a { color: var(--teal); text-decoration: none; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 5vw;
+    border-top: 1px solid var(--rule);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: var(--muted);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { border-right: none; border-bottom: 1px solid var(--rule); padding: 5vh 6vw; }
+    .hero-right { padding: 4vh 6vw; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .project-block { grid-template-columns: 1fr; gap: 2rem; }
+    .project-meta { position: static; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 6vw; }
+  }
+
+  /* Fade-in on scroll */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-name" href="#">Nana Khadija Umar</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#project">Project</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none; padding:0;">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Health Informatics · Data · AI Operations</p>
+    <h1 class="hero-title">Where <em>clinical data</em> meets technical precision.</h1>
+    <p class="hero-bio">
+      B.Sc. student in Information Technology &amp; Health Informatics at the Federal University of Health Sciences, Azare. I build HIPAA-compliant data systems, automate workflows with generative AI, and translate clinical needs into operational solutions.
+    </p>
+    <a class="hero-cta" href="#contact">Get in touch ↗</a>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-cell">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">SQL</div>
+        <div class="stat-label">Core Technical Skill</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">HL7</div>
+        <div class="stat-label">FHIR Standards</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">AI</div>
+        <div class="stat-label">Workflow Automation</div>
+      </div>
+    </div>
+    <div class="cert-strip">
+      <div class="cert-item"><div class="cert-dot"></div>HI-FIVE Clinical Informatics — Columbia University, 2026</div>
+      <div class="cert-item"><div class="cert-dot"></div>Google AI Essentials — Google, 2025</div>
+      <div class="cert-item"><div class="cert-dot"></div>Professionalism in Allied Health — MedCerts, 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="fade-in">
+    <p class="section-label">Expertise</p>
+    <h2 class="section-title">What I bring to the table</h2>
+    <p class="section-sub">A combination of clinical informatics knowledge, database engineering, and AI tool proficiency — built for health IT environments.</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">SQL / DB</div>
+      <h3>Database Management</h3>
+      <p>Relational database design, normalized schemas, querying, triggers, views, and data integrity. Hands-on with PostgreSQL and pgAdmin in clinical contexts.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">HIPAA / PHI</div>
+      <h3>Health Data Compliance</h3>
+      <p>HIPAA compliance, Patient Health Information (PHI) protection, role-based access control, and audit trail design. Familiar with Nigeria's NDPA 2023.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">HL7 / FHIR</div>
+      <h3>Interoperability Standards</h3>
+      <p>Knowledge of clinical data standards including HL7 FHIR R4. Experience mapping database fields to FHIR resources for interoperability alignment.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">AI / GEN-AI</div>
+      <h3>Generative AI Integration</h3>
+      <p>Proficiency with Copilot and Claude for workflow automation, process documentation, prompt engineering, and reducing manual operational overhead.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">CRM / OPS</div>
+      <h3>CRM &amp; Data Operations</h3>
+      <p>Understanding of data consistency and reporting structures in HubSpot and Salesforce. Cross-functional collaboration with operational teams.</p>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">HTML / JS</div>
+      <h3>Web &amp; Dashboard Development</h3>
+      <p>Front-end development using HTML, CSS, and JavaScript. Built clinical staff dashboards for patient tracking and inventory management.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="project">
+  <div class="fade-in">
+    <p class="section-label">Featured Work</p>
+    <h2 class="section-title">Capstone Project</h2>
+    <p class="section-sub">A real, end-to-end deliverable demonstrating applied health informatics skills.</p>
+  </div>
+  <div class="project-block fade-in">
+    <div class="project-meta">
+      <p class="project-year">2025 – 2026</p>
+      <h3 class="project-title">HIPAA-Compliant Hospital Pharmacy &amp; Patient Data System</h3>
+      <div class="tag-row">
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">HIPAA</span>
+        <span class="tag">HL7 FHIR</span>
+        <span class="tag">HTML/CSS/JS</span>
+        <span class="tag">Generative AI</span>
+        <span class="tag">Nigeria NDPA</span>
+      </div>
+    </div>
+    <div class="project-body">
+      <p>Designed and developed a full patient data management system for a simulated Nigerian hospital, covering pharmacy inventory, prescription tracking, and clinical staff workflows. The project integrates relational database engineering with health data compliance standards and AI-assisted documentation.</p>
+      <p>The system was built from the ground up: entity-relationship modelling, schema implementation in PostgreSQL, compliance layer design, and a responsive front-end dashboard — all without using real patient data.</p>
+      <h4>Key Deliverables</h4>
+      <ul class="deliverable-list">
+        <li>8-table PostgreSQL schema (3NF normalized) with triggers for inventory automation and audit logging</li>
+        <li>Role-based views exposing minimum necessary PHI per staff role (HIPAA minimum necessary principle)</li>
+        <li>AI-generated process playbooks (Copilot + Claude) for Prescription, Inventory, and Audit workflows</li>
+        <li>Single-page HTML/CSS/JS clinical dashboard — responsive, no backend dependency</li>
+        <li>FHIR R4 field mapping documentation for interoperability alignment</li>
+        <li>Full compliance documentation referencing HIPAA, HL7, and Nigeria's NDPA 2023</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="fade-in">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <p class="section-sub">Verified credentials from internationally recognized institutions, focused on health informatics and AI.</p>
+  </div>
+  <div class="certs-grid fade-in">
+    <div class="cert-card">
+      <div class="cert-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0d7a6e" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div>
+        <h3>HI-FIVE: Health Informatics for Innovation, Value &amp; Enrichment</h3>
+        <p>Clinical Perspective — Columbia University via Coursera</p>
+        <span class="cert-date">May 2026 · coursera.org/verify/12VPN...</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0d7a6e" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <div>
+        <h3>Google AI Essentials</h3>
+        <p>Google via Coursera — Generative AI tools, prompt engineering, workflow automation</p>
+        <span class="cert-date">August 2025 · coursera.org/verify/R88KO...</span>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0d7a6e" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <div>
+        <h3>Professionalism in Allied Health</h3>
+        <p>MedCerts via Coursera — Clinical environment standards and professional conduct</p>
+        <span class="cert-date">September 2025 · coursera.org/verify/8NTLJ...</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid fade-in">
+    <div class="contact-left">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="section-title">Open to remote opportunities worldwide.</h2>
+      <p class="section-sub">Currently pursuing my degree while actively seeking entry-level roles in health IT, clinical data operations, and health informatics. Available for fully remote positions globally.</p>
+    </div>
+    <div class="contact-right">
+      <div class="contact-line">
+        <span class="contact-key">Email</span>
+        <span class="contact-val"><a href="mailto:nanaumarkhadija@gmail.com">nanaumarkhadija@gmail.com</a></span>
+      </div>
+      <div class="contact-line">
+        <span class="contact-key">Phone</span>
+        <span class="contact-val">+234 9072430251</span>
+      </div>
+      <div class="contact-line">
+        <span class="contact-key">Location</span>
+        <span class="contact-val">Azare, Bauchi State, Nigeria</span>
+      </div>
+      <div class="contact-line">
+        <span class="contact-key">Availability</span>
+        <span class="contact-val">Remote · Worldwide</span>
+      </div>
+      <div class="contact-line">
+        <span class="contact-key">Status</span>
+        <span class="contact-val" style="color:var(--teal);">● Open to opportunities</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Nana Khadija Umar</span>
+  <span>IT &amp; Health Informatics · Federal University of Health Sciences, Azare</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
